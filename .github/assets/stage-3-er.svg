@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 988 649" width="988" height="649" role="img" aria-labelledby="title description">
+  <title id="title">Реляционная схема стоматологической клиники</title>
+  <desc id="description">Семь таблиц и шесть связей. Двойная черта обозначает ровно одну запись, кружок с развилкой — от нуля до многих.</desc>
+  <style>
+    text { font-family: "DejaVu Sans", sans-serif; dominant-baseline: middle; }
+    .box { fill: #fff; stroke: #b6c7d0; }
+    .heading { fill: #24536a; }
+    .title { fill: #fff; font-size: 15px; font-weight: bold; }
+    .column { fill: #192e3a; font-size: 13px; }
+    .type { fill: #435b69; font-size: 12px; text-anchor: end; }
+    .key { fill: #24536a; font-size: 11px; font-weight: bold; }
+    .stripe { fill: #f0f5f7; }
+    .link { fill: none; stroke: #526977; stroke-width: 1.65; stroke-linejoin: round; }
+    .circle { fill: #f8fafb; stroke: #526977; stroke-width: 1.65; }
+  </style>
+  <rect width="988" height="649" rx="8" fill="#f8fafb"/>
+  <g aria-label="Пациент → Приём">
+    <path class="link" d="M 271 92 H 321 M 278 86 v 12 M 284 86 v 12 M 320 86 L 309 92 L 320 98"/>
+    <circle class="circle" cx="302" cy="92" r="4"/>
+  </g>
+  <g aria-label="Врач → Приём">
+    <path class="link" d="M 271 268 H 293 V 115 H 321 M 278 262 v 12 M 284 262 v 12 M 320 109 L 309 115 L 320 121"/>
+    <circle class="circle" cx="302" cy="115" r="4"/>
+  </g>
+  <g aria-label="Врач → Рабочее расписание">
+    <path class="link" d="M 148 314 V 408 M 142 321 h 12 M 142 327 h 12 M 142 407 L 148 396 L 154 407"/>
+    <circle class="circle" cx="148" cy="389" r="4"/>
+  </g>
+  <g aria-label="Приём → Статус">
+    <path class="link" d="M 620 92 H 670 M 627 86 v 12 M 633 86 v 12 M 669 86 L 658 92 L 669 98"/>
+    <circle class="circle" cx="651" cy="92" r="4"/>
+  </g>
+  <g aria-label="Статус → Расход материала">
+    <path class="link" d="M 817 225 V 356 M 811 232 h 12 M 811 238 h 12 M 811 355 L 817 344 L 823 355"/>
+    <circle class="circle" cx="817" cy="337" r="4"/>
+  </g>
+  <g aria-label="Материал → Расход материала">
+    <path class="link" d="M 620 447 H 670 M 627 441 v 12 M 633 441 v 12 M 669 441 L 658 447 L 669 453"/>
+    <circle class="circle" cx="651" cy="447" r="4"/>
+  </g>
+  <g aria-label="Пациент" transform="translate(24 24)">
+    <rect class="box" width="247" height="132" rx="7"/>
+    <path class="heading" d="M 0 34 V 7 Q 0 0 7 0 H 240 Q 247 0 247 7 V 34 Z"/>
+    <text class="title" x="12" y="17">Пациент</text>
+    <text class="key" x="12" y="45.5">PK</text>
+    <text class="column" x="36" y="45.5">id</text>
+    <text class="type" x="235" y="45.5">число</text>
+    <rect class="stripe" x="1" y="57" width="245" height="23"/>
+    <text class="column" x="36" y="68.5">фио</text>
+    <text class="type" x="235" y="68.5">строка</text>
+    <text class="column" x="36" y="91.5">телефон</text>
+    <text class="type" x="235" y="91.5">строка</text>
+    <rect class="stripe" x="1" y="103" width="245" height="23"/>
+    <text class="column" x="36" y="114.5">дата_рождения</text>
+    <text class="type" x="235" y="114.5">дата</text>
+  </g>
+  <g aria-label="Врач" transform="translate(24 205)">
+    <rect class="box" width="247" height="109" rx="7"/>
+    <path class="heading" d="M 0 34 V 7 Q 0 0 7 0 H 240 Q 247 0 247 7 V 34 Z"/>
+    <text class="title" x="12" y="17">Врач</text>
+    <text class="key" x="12" y="45.5">PK</text>
+    <text class="column" x="36" y="45.5">id</text>
+    <text class="type" x="235" y="45.5">число</text>
+    <rect class="stripe" x="1" y="57" width="245" height="23"/>
+    <text class="column" x="36" y="68.5">фио</text>
+    <text class="type" x="235" y="68.5">строка</text>
+    <text class="column" x="36" y="91.5">специализация</text>
+    <text class="type" x="235" y="91.5">строка</text>
+  </g>
+  <g aria-label="Рабочее расписание" transform="translate(24 408)">
+    <rect class="box" width="247" height="132" rx="7"/>
+    <path class="heading" d="M 0 34 V 7 Q 0 0 7 0 H 240 Q 247 0 247 7 V 34 Z"/>
+    <text class="title" x="12" y="17">Рабочее расписание</text>
+    <text class="key" x="12" y="45.5">PK</text>
+    <text class="column" x="36" y="45.5">id</text>
+    <text class="type" x="235" y="45.5">число</text>
+    <rect class="stripe" x="1" y="57" width="245" height="23"/>
+    <text class="key" x="12" y="68.5">FK</text>
+    <text class="column" x="36" y="68.5">врач_id</text>
+    <text class="type" x="235" y="68.5">ссылка</text>
+    <text class="column" x="36" y="91.5">начало</text>
+    <text class="type" x="235" y="91.5">дата и время</text>
+    <rect class="stripe" x="1" y="103" width="245" height="23"/>
+    <text class="column" x="36" y="114.5">конец</text>
+    <text class="type" x="235" y="114.5">дата и время</text>
+  </g>
+  <g aria-label="Приём" transform="translate(321 24)">
+    <rect class="box" width="299" height="270" rx="7"/>
+    <path class="heading" d="M 0 34 V 7 Q 0 0 7 0 H 292 Q 299 0 299 7 V 34 Z"/>
+    <text class="title" x="12" y="17">Приём</text>
+    <text class="key" x="12" y="45.5">PK</text>
+    <text class="column" x="36" y="45.5">id</text>
+    <text class="type" x="287" y="45.5">число</text>
+    <rect class="stripe" x="1" y="57" width="297" height="23"/>
+    <text class="key" x="12" y="68.5">FK</text>
+    <text class="column" x="36" y="68.5">пациент_id</text>
+    <text class="type" x="287" y="68.5">ссылка</text>
+    <text class="key" x="12" y="91.5">FK</text>
+    <text class="column" x="36" y="91.5">врач_id</text>
+    <text class="type" x="287" y="91.5">ссылка</text>
+    <rect class="stripe" x="1" y="103" width="297" height="23"/>
+    <text class="column" x="36" y="114.5">начало</text>
+    <text class="type" x="287" y="114.5">дата и время</text>
+    <text class="column" x="36" y="137.5">конец</text>
+    <text class="type" x="287" y="137.5">дата и время</text>
+    <rect class="stripe" x="1" y="149" width="297" height="23"/>
+    <text class="column" x="36" y="160.5">статус_приёма</text>
+    <text class="type" x="287" y="160.5">строка</text>
+    <text class="column" x="36" y="183.5">заключение</text>
+    <text class="type" x="287" y="183.5">строка</text>
+    <rect class="stripe" x="1" y="195" width="297" height="23"/>
+    <text class="column" x="36" y="206.5">дата_выставления_счёта</text>
+    <text class="type" x="287" y="206.5">дата</text>
+    <text class="column" x="36" y="229.5">сумма_счёта</text>
+    <text class="type" x="287" y="229.5">число</text>
+    <rect class="stripe" x="1" y="241" width="297" height="23"/>
+    <text class="column" x="36" y="252.5">статус_оплаты</text>
+    <text class="type" x="287" y="252.5">строка</text>
+  </g>
+  <g aria-label="Статус" transform="translate(670 24)">
+    <rect class="box" width="294" height="201" rx="7"/>
+    <path class="heading" d="M 0 34 V 7 Q 0 0 7 0 H 287 Q 294 0 294 7 V 34 Z"/>
+    <text class="title" x="12" y="17">Статус</text>
+    <text class="key" x="12" y="45.5">PK</text>
+    <text class="column" x="36" y="45.5">id</text>
+    <text class="type" x="282" y="45.5">число</text>
+    <rect class="stripe" x="1" y="57" width="292" height="23"/>
+    <text class="key" x="12" y="68.5">FK</text>
+    <text class="column" x="36" y="68.5">приём_id</text>
+    <text class="type" x="282" y="68.5">ссылка</text>
+    <text class="column" x="36" y="91.5">название_процедуры</text>
+    <text class="type" x="282" y="91.5">строка</text>
+    <rect class="stripe" x="1" y="103" width="292" height="23"/>
+    <text class="column" x="36" y="114.5">количество</text>
+    <text class="type" x="282" y="114.5">число</text>
+    <text class="column" x="36" y="137.5">цена</text>
+    <text class="type" x="282" y="137.5">число</text>
+    <rect class="stripe" x="1" y="149" width="292" height="23"/>
+    <text class="column" x="36" y="160.5">дата_выполнения</text>
+    <text class="type" x="282" y="160.5">дата и время</text>
+    <text class="column" x="36" y="183.5">примечание</text>
+    <text class="type" x="282" y="183.5">строка</text>
+  </g>
+  <g aria-label="Материал" transform="translate(321 337)">
+    <rect class="box" width="299" height="293" rx="7"/>
+    <path class="heading" d="M 0 34 V 7 Q 0 0 7 0 H 292 Q 299 0 299 7 V 34 Z"/>
+    <text class="title" x="12" y="17">Материал</text>
+    <text class="key" x="12" y="45.5">PK</text>
+    <text class="column" x="36" y="45.5">id</text>
+    <text class="type" x="287" y="45.5">число</text>
+    <rect class="stripe" x="1" y="57" width="297" height="23"/>
+    <text class="column" x="36" y="68.5">название</text>
+    <text class="type" x="287" y="68.5">строка</text>
+    <text class="column" x="36" y="91.5">единица_измерения</text>
+    <text class="type" x="287" y="91.5">строка</text>
+    <rect class="stripe" x="1" y="103" width="297" height="23"/>
+    <text class="column" x="36" y="114.5">номер_партии</text>
+    <text class="type" x="287" y="114.5">строка</text>
+    <text class="column" x="36" y="137.5">поставщик</text>
+    <text class="type" x="287" y="137.5">строка</text>
+    <rect class="stripe" x="1" y="149" width="297" height="23"/>
+    <text class="column" x="36" y="160.5">дата_поставки</text>
+    <text class="type" x="287" y="160.5">дата</text>
+    <text class="column" x="36" y="183.5">дата_изготовления</text>
+    <text class="type" x="287" y="183.5">дата</text>
+    <rect class="stripe" x="1" y="195" width="297" height="23"/>
+    <text class="column" x="36" y="206.5">срок_годности</text>
+    <text class="type" x="287" y="206.5">дата</text>
+    <text class="column" x="36" y="229.5">количество_поставки</text>
+    <text class="type" x="287" y="229.5">число</text>
+    <rect class="stripe" x="1" y="241" width="297" height="23"/>
+    <text class="column" x="36" y="252.5">остаток</text>
+    <text class="type" x="287" y="252.5">число</text>
+    <text class="column" x="36" y="275.5">закупочная_цена</text>
+    <text class="type" x="287" y="275.5">число</text>
+  </g>
+  <g aria-label="Расход материала" transform="translate(670 356)">
+    <rect class="box" width="294" height="155" rx="7"/>
+    <path class="heading" d="M 0 34 V 7 Q 0 0 7 0 H 287 Q 294 0 294 7 V 34 Z"/>
+    <text class="title" x="12" y="17">Расход материала</text>
+    <text class="key" x="12" y="45.5">PK</text>
+    <text class="column" x="36" y="45.5">id</text>
+    <text class="type" x="282" y="45.5">число</text>
+    <rect class="stripe" x="1" y="57" width="292" height="23"/>
+    <text class="key" x="12" y="68.5">FK</text>
+    <text class="column" x="36" y="68.5">статус_id</text>
+    <text class="type" x="282" y="68.5">ссылка</text>
+    <text class="key" x="12" y="91.5">FK</text>
+    <text class="column" x="36" y="91.5">материал_id</text>
+    <text class="type" x="282" y="91.5">ссылка</text>
+    <rect class="stripe" x="1" y="103" width="292" height="23"/>
+    <text class="column" x="36" y="114.5">количество</text>
+    <text class="type" x="282" y="114.5">число</text>
+    <text class="column" x="36" y="137.5">дата_расхода</text>
+    <text class="type" x="282" y="137.5">дата и время</text>
+  </g>
+</svg>
