@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 988 649" width="988" height="649" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 988 788" width="988" height="788" role="img" aria-labelledby="title description">
   <title id="title">Реляционная схема стоматологической клиники</title>
-  <desc id="description">Семь таблиц и шесть связей. Двойная черта обозначает ровно одну запись, кружок с развилкой — от нуля до многих.</desc>
+  <desc id="description">Восемь таблиц и семь связей. Двойная черта означает ровно одну запись, кружок с развилкой — от нуля до многих, кружок с чертой — от нуля до одной.</desc>
   <style>
     text { font-family: "DejaVu Sans", sans-serif; dominant-baseline: middle; }
     .box { fill: #fff; stroke: #b6c7d0; }
@@ -13,7 +13,7 @@
     .link { fill: none; stroke: #526977; stroke-width: 1.65; stroke-linejoin: round; }
     .circle { fill: #f8fafb; stroke: #526977; stroke-width: 1.65; }
   </style>
-  <rect width="988" height="649" rx="8" fill="#f8fafb"/>
+  <rect width="988" height="788" rx="8" fill="#f8fafb"/>
   <g aria-label="Пациент → Приём">
     <path class="link" d="M 271 92 H 321 M 278 86 v 12 M 284 86 v 12 M 320 86 L 309 92 L 320 98"/>
     <circle class="circle" cx="302" cy="92" r="4"/>
@@ -30,13 +30,17 @@
     <path class="link" d="M 620 92 H 670 M 627 86 v 12 M 633 86 v 12 M 669 86 L 658 92 L 669 98"/>
     <circle class="circle" cx="651" cy="92" r="4"/>
   </g>
+  <g aria-label="Приём → Счёт, 0 или 1">
+    <path class="link" d="M 470 225 V 280 M 464 232 h 12 M 464 238 h 12 M 464 270 h 12"/>
+    <circle class="circle" cx="470" cy="262" r="4"/>
+  </g>
   <g aria-label="Статус → Расход материала">
-    <path class="link" d="M 817 225 V 356 M 811 232 h 12 M 811 238 h 12 M 811 355 L 817 344 L 823 355"/>
-    <circle class="circle" cx="817" cy="337" r="4"/>
+    <path class="link" d="M 817 225 V 491 M 811 232 h 12 M 811 238 h 12 M 811 490 L 817 479 L 823 490"/>
+    <circle class="circle" cx="817" cy="472" r="4"/>
   </g>
   <g aria-label="Материал → Расход материала">
-    <path class="link" d="M 620 447 H 670 M 627 441 v 12 M 633 441 v 12 M 669 441 L 658 447 L 669 453"/>
-    <circle class="circle" cx="651" cy="447" r="4"/>
+    <path class="link" d="M 620 582 H 670 M 627 576 v 12 M 633 576 v 12 M 669 576 L 658 582 L 669 588"/>
+    <circle class="circle" cx="651" cy="582" r="4"/>
   </g>
   <g aria-label="Пациент" transform="translate(24 24)">
     <rect class="box" width="247" height="132" rx="7"/>
@@ -85,7 +89,7 @@
     <text class="type" x="235" y="114.5">дата и время</text>
   </g>
   <g aria-label="Приём" transform="translate(321 24)">
-    <rect class="box" width="299" height="270" rx="7"/>
+    <rect class="box" width="299" height="201" rx="7"/>
     <path class="heading" d="M 0 34 V 7 Q 0 0 7 0 H 292 Q 299 0 299 7 V 34 Z"/>
     <text class="title" x="12" y="17">Приём</text>
     <text class="key" x="12" y="45.5">PK</text>
@@ -108,14 +112,25 @@
     <text class="type" x="287" y="160.5">строка</text>
     <text class="column" x="36" y="183.5">заключение</text>
     <text class="type" x="287" y="183.5">строка</text>
-    <rect class="stripe" x="1" y="195" width="297" height="23"/>
-    <text class="column" x="36" y="206.5">дата_выставления_счёта</text>
-    <text class="type" x="287" y="206.5">дата</text>
-    <text class="column" x="36" y="229.5">сумма_счёта</text>
-    <text class="type" x="287" y="229.5">число</text>
-    <rect class="stripe" x="1" y="241" width="297" height="23"/>
-    <text class="column" x="36" y="252.5">статус_оплаты</text>
-    <text class="type" x="287" y="252.5">строка</text>
+  </g>
+  <g aria-label="Счёт" transform="translate(321 280)">
+    <rect class="box" width="299" height="155" rx="7"/>
+    <path class="heading" d="M 0 34 V 7 Q 0 0 7 0 H 292 Q 299 0 299 7 V 34 Z"/>
+    <text class="title" x="12" y="17">Счёт</text>
+    <text class="key" x="12" y="45.5">PK</text>
+    <text class="column" x="36" y="45.5">id</text>
+    <text class="type" x="287" y="45.5">число</text>
+    <rect class="stripe" x="1" y="57" width="297" height="23"/>
+    <text class="key" x="12" y="68.5">FK</text>
+    <text class="column" x="36" y="68.5">приём_id</text>
+    <text class="type" x="287" y="68.5">ссылка · UNIQUE</text>
+    <text class="column" x="36" y="91.5">дата_выставления</text>
+    <text class="type" x="287" y="91.5">дата</text>
+    <rect class="stripe" x="1" y="103" width="297" height="23"/>
+    <text class="column" x="36" y="114.5">сумма</text>
+    <text class="type" x="287" y="114.5">число</text>
+    <text class="column" x="36" y="137.5">статус_оплаты</text>
+    <text class="type" x="287" y="137.5">строка</text>
   </g>
   <g aria-label="Статус" transform="translate(670 24)">
     <rect class="box" width="294" height="201" rx="7"/>
@@ -141,7 +156,7 @@
     <text class="column" x="36" y="183.5">примечание</text>
     <text class="type" x="282" y="183.5">строка</text>
   </g>
-  <g aria-label="Материал" transform="translate(321 337)">
+  <g aria-label="Материал" transform="translate(321 473)">
     <rect class="box" width="299" height="293" rx="7"/>
     <path class="heading" d="M 0 34 V 7 Q 0 0 7 0 H 292 Q 299 0 299 7 V 34 Z"/>
     <text class="title" x="12" y="17">Материал</text>
@@ -174,7 +189,7 @@
     <text class="column" x="36" y="275.5">закупочная_цена</text>
     <text class="type" x="287" y="275.5">число</text>
   </g>
-  <g aria-label="Расход материала" transform="translate(670 356)">
+  <g aria-label="Расход материала" transform="translate(670 491)">
     <rect class="box" width="294" height="155" rx="7"/>
     <path class="heading" d="M 0 34 V 7 Q 0 0 7 0 H 287 Q 294 0 294 7 V 34 Z"/>
     <text class="title" x="12" y="17">Расход материала</text>
